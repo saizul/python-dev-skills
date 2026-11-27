@@ -1,0 +1,11 @@
+src/acme/billing.py:12: error: Function is missing a return type annotation  [no-untyped-def]
+src/acme/billing.py:30: error: Item "None" of "Optional[Customer]" has no attribute "email"  [union-attr]
+src/acme/billing.py:41:9: error: Argument 1 to "charge" has incompatible type "str"; expected "int"  [arg-type]
+src/acme/billing.py:41: note: See https://mypy.rtfd.io/en/stable/_refs.html#code-arg-type for more info
+src/acme/api.py:3: error: Library stubs not installed for "requests"  [import-untyped]
+src/acme/api.py:3: note: Hint: "python3 -m pip install types-requests"
+src/acme/api.py:20: error: Function is missing a type annotation  [no-untyped-def]
+src/acme/models/user.py:8: error: Need type annotation for "items" (hint: "items: list[<type>] = ...")  [var-annotated]
+src/acme/models/user.py:15: error: Unused "type: ignore" comment  [unused-ignore]
+src/acme/models/user.py:22: warning: Returning Any from function declared to return "int"  [no-any-return]
+Found 7 errors in 3 files (checked 5 source files)

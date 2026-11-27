@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Release artifacts (built by .github/workflows/release.yml)
+dist/
+
+# Local profiling and audit output when running the scripts inside the repo
+*.prof
+/audit.json
+
+# Never commit credentials
+.env
+*.env
+.pypirc
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

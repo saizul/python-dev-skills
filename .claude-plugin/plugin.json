@@ -1,0 +1,25 @@
+{
+  "name": "python-dev-skills",
+  "displayName": "Python Dev Skills",
+  "version": "0.1.0",
+  "description": "Agent Skills for modern Python projects: pyproject.toml packaging, gradual typing, pytest patterns, CLI design, dependency hygiene, profiling, logging and errors, and project scaffolding, each with tested standard-library scripts.",
+  "author": {
+    "name": "Saizul Amin",
+    "url": "https://github.com/saizul"
+  },
+  "homepage": "https://github.com/saizul/python-dev-skills",
+  "repository": "https://github.com/saizul/python-dev-skills",
+  "license": "MIT",
+  "keywords": [
+    "python",
+    "pyproject",
+    "packaging",
+    "typing",
+    "mypy",
+    "pyright",
+    "pytest",
+    "cli",
+    "pip-audit",
+    "profiling"
+  ]
+}

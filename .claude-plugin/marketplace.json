@@ -1,0 +1,38 @@
+{
+  "name": "python-dev-skills",
+  "description": "Agent Skills for writing and maintaining modern Python projects.",
+  "owner": {
+    "name": "Saizul Amin",
+    "url": "https://github.com/saizul"
+  },
+  "plugins": [
+    {
+      "name": "python-dev-skills",
+      "source": "./",
+      "description": "pyproject.toml packaging, gradual typing with mypy/pyright, pytest patterns, CLI design, dependency hygiene and pip-audit triage, cProfile analysis, logging and error handling, and a src-layout project generator.",
+      "category": "development",
+      "tags": [
+        "python",
+        "pyproject",
+        "packaging",
+        "typing",
+        "mypy",
+        "pytest",
+        "cli",
+        "dependencies",
+        "profiling",
+        "logging"
+      ],
+      "skills": [
+        "./skills/pyproject-packaging",
+        "./skills/typing-adoption",
+        "./skills/pytest-patterns",
+        "./skills/cli-design",
+        "./skills/dependency-hygiene",
+        "./skills/performance-profiling",
+        "./skills/logging-and-errors",
+        "./skills/project-scaffold"
+      ]
+    }
+  ]
+}

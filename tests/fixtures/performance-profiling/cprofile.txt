@@ -1,0 +1,16 @@
+         12403512 function calls (12403001 primitive calls) in 8.214 seconds
+
+   Ordered by: internal time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      600    5.301    0.009    7.402    0.012 /app/src/acme/match.py:40(find_customer)
+ 12000000    1.020    0.000    1.020    0.000 {method 'lower' of 'str' objects}
+   200000    0.611    0.000    0.900    0.000 /app/.venv/lib/python3.12/site-packages/dateutil/parser/_parser.py:614(parse)
+      120    0.540    0.004    0.540    0.004 {built-in method time.sleep}
+    512/1    0.210    0.000    8.100    8.100 /app/src/acme/tree.py:10(walk)
+        1    0.150    0.150    8.214    8.214 /app/src/acme/cli.py:1(<module>)
+    40000    0.120    0.000    0.200    0.000 /usr/lib/python3.12/json/decoder.py:343(raw_decode)
+     3000    0.080    0.000    0.080    0.000 {method 'append' of 'list' objects}
+        1    0.000    0.000    8.214    8.214 {built-in method builtins.exec}
+
+

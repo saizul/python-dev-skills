@@ -1,0 +1,11 @@
+{
+  "version": "1.1.390",
+  "time": "1732700000000",
+  "generalDiagnostics": [
+    {"file": "/work/src/acme/billing.py", "severity": "error", "message": "\"email\" is not a known attribute of \"None\"", "range": {"start": {"line": 29, "character": 4}, "end": {"line": 29, "character": 9}}, "rule": "reportOptionalMemberAccess"},
+    {"file": "/work/src/acme/billing.py", "severity": "error", "message": "Argument of type \"str\" cannot be assigned", "range": {"start": {"line": 40, "character": 8}, "end": {"line": 40, "character": 12}}, "rule": "reportArgumentType"},
+    {"file": "/work/src/acme/api.py", "severity": "warning", "message": "Stub file not found for \"requests\"", "range": {"start": {"line": 2, "character": 7}, "end": {"line": 2, "character": 15}}, "rule": "reportMissingModuleSource"},
+    {"file": "/work/src/acme/api.py", "severity": "information", "message": "Type of \"x\" is partially unknown", "range": {"start": {"line": 5, "character": 0}, "end": {"line": 5, "character": 1}}}
+  ],
+  "summary": {"filesAnalyzed": 5, "errorCount": 2, "warningCount": 1, "informationCount": 1, "timeInSec": 0.8}
+}

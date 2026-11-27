@@ -1,0 +1,14 @@
+# Production pins (deliberately messy for tests)
+-r base.txt
+--extra-index-url https://deploy-user:not-a-real-password@pypi.example.com/simple
+Django==5.1.4
+requests
+urllib3==1.26.18
+celery>=5.3
+internal-sdk @ git+https://github.com/example/internal-sdk.git@main
+pinned-sdk @ git+https://github.com/example/pinned-sdk.git@0123456789abcdef0123456789abcdef01234567
+redis==5.0.1 \
+    --hash=sha256:0000000000000000000000000000000000000000000000000000000000000000
+django==5.1.4
+tomli==2.0.1; python_version < "3.11"
+-e ./local-plugin

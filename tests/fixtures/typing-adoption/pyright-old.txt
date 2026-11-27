@@ -1,0 +1,5 @@
+No configuration file found.
+/work/src/acme/billing.py
+  30:5 - error: "email" is not a known attribute of "None" (reportOptionalMemberAccess)
+  41:9 - error: Expression of type "None" cannot be assigned (reportAssignmentType)
+1 file analyzed

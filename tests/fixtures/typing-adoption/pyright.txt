@@ -1,0 +1,7 @@
+/work/src/acme/billing.py
+  /work/src/acme/billing.py:30:5 - error: "email" is not a known attribute of "None" (reportOptionalMemberAccess)
+  /work/src/acme/billing.py:41:9 - error: Argument of type "str" cannot be assigned to parameter "amount" of type "int"
+    "str" is not assignable to "int" (reportArgumentType)
+/work/src/acme/api.py
+  /work/src/acme/api.py:3:8 - warning: Import "requests" could not be resolved from source (reportMissingModuleSource)
+2 errors, 1 warning, 0 informations

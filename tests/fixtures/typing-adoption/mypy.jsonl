@@ -1,0 +1,4 @@
+{"file": "src/acme/billing.py", "line": 12, "column": 0, "message": "Function is missing a return type annotation", "hint": null, "code": "no-untyped-def", "severity": "error"}
+{"file": "src/acme/billing.py", "line": 30, "column": 4, "message": "Item \"None\" of \"Optional[Customer]\" has no attribute \"email\"", "hint": null, "code": "union-attr", "severity": "error"}
+{"file": "src/acme/api.py", "line": 3, "column": 0, "message": "Library stubs not installed for \"requests\"", "hint": "python3 -m pip install types-requests", "code": "import-untyped", "severity": "error"}
+{"file": "src/acme/api.py", "line": 9, "column": 0, "message": "See docs", "hint": null, "code": null, "severity": "note"}

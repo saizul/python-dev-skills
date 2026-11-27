@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "acme-lib"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = [
+  "httpx>=0.27",
+  "attrs==23.2.0",
+  "rich",
+  "pydantic>=2,<3",
+  "Rich>=13",
+  "packaging~=24.0",
+]
+
+[project.optional-dependencies]
+yaml = ["pyyaml>=6"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff", { include-group = "lint" }]
+lint = ["mypy>=1.13"]
