@@ -115,3 +115,56 @@ def test_this_repository_tests_are_clean():
         if "fixtures" not in f.parts:
             findings += mod.scan_source(f.read_text(), str(f))
     assert [f for f in findings if f["severity"] in ("medium", "high")] == []
+
+
+def test_raises_broad_and_xfail_without_reason():
+    src = """
+import pytest
+
+@pytest.mark.xfail
+def test_known_bug():
+    assert 1 == 2
+
+@pytest.mark.xfail(reason="issue 42", strict=True)
+def test_documented_bug():
+    assert 1 == 2
+
+@pytest.mark.xfail(True, "platform quirk")
+def test_positional_reason():
+    assert 1 == 2
+
+def test_catches_anything():
+    with pytest.raises(Exception):
+        parse("x")
+
+def test_tuple_with_base_exception():
+    with pytest.raises((ValueError, BaseException)):
+        parse("x")
+
+def test_broad_but_matched():
+    with pytest.raises(Exception, match="bad input"):
+        parse("x")
+
+def test_specific():
+    with pytest.raises(ValueError):
+        parse("x")
+"""
+    findings = mod.scan_source(src, "t.py")
+    rules = by_test(findings)
+    xfails = [f for f in findings if f["rule"] == "xfail-no-reason"]
+    assert len(xfails) == 1
+    assert xfails[0]["line"] == 4
+    assert rules["test_catches_anything"] == {"raises-broad"}
+    assert rules["test_tuple_with_base_exception"] == {"raises-broad"}
+    assert "test_broad_but_matched" not in rules
+    assert "test_specific" not in rules
+
+
+def test_raises_broad_fails_default_threshold(tmp_path):
+    f = tmp_path / "test_x.py"
+    f.write_text("import pytest\n\ndef test_a():\n    with pytest.raises(Exception):\n        int('x')\n")
+    result = run_script(SKILL, SCRIPT, str(f), "--json")
+    assert result.returncode == 1
+    data = json.loads(result.stdout)
+    assert [x["rule"] for x in data["findings"]] == ["raises-broad"]
+    assert run_script(SKILL, SCRIPT, str(f), "--ignore", "raises-broad").returncode == 0

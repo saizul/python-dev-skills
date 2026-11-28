@@ -9,7 +9,9 @@
 | `tmp-path` | medium | Fixed `/tmp/...` paths collide under `pytest -n` and leave files behind | `tmp_path` / `tmp_path_factory` |
 | `environ-write` | medium | `os.environ[...] = ...` leaks into every later test | `monkeypatch.setenv` / `monkeypatch.delenv` |
 | `return-value` | medium | pytest 7.2+ warns, the value is ignored, and the author probably meant `assert` | `assert` |
+| `raises-broad` | medium | `pytest.raises(Exception)` also passes on a `TypeError` or `AttributeError` from the bug you are chasing | Expect the specific class, or add `match=` to pin the message |
 | `skip-no-reason` | low | Nobody knows when the skip can be removed | `@pytest.mark.skip(reason="...")`, or `skipif` with a condition |
+| `xfail-no-reason` | low | An unexplained xfail outlives the bug it covered; without `strict=True` it also hides the fix | `@pytest.mark.xfail(reason="issue 123", strict=True)` |
 | `eq-singleton` | low | `== None` can be overridden; `== True` hides truthiness bugs | `is None`, `assert x`, `assert not x` |
 | `print` | low | Output is captured and hidden; it is not a check | Assert, or use `capsys` to assert on output |
 | `unittest-assert` | info | `self.assertEqual` in a pytest class loses assertion rewriting | `assert a == b` |

@@ -3,7 +3,8 @@
 
 Checks: time.sleep in tests, print() calls, test functions without any assertion,
 bare/broad except blocks, always-true asserts (assert on a tuple or non-empty string),
-comparisons to True/False/None with ==, unconditional skips without a reason,
+comparisons to True/False/None with ==, unconditional skips and xfails without a reason,
+pytest.raises(Exception) without match=,
 hard-coded /tmp paths, os.environ writes, unittest-style assert methods in pytest
 tests and tests that return a value.
 Read-only. Exit codes: 0 = no findings at or above --fail-on, 1 = findings, 2 = error.
@@ -45,6 +46,12 @@ RULES = {
     "always-true": ("high", "assert on a tuple or non-empty literal is always true", "assert cond, 'message'"),
     "eq-singleton": ("low", "comparison to True/False/None with ==", "use `assert x`, `assert not x` or `is None`"),
     "skip-no-reason": ("low", "skip without a reason", 'pytest.mark.skip(reason="...")'),
+    "xfail-no-reason": ("low", "xfail without a reason", 'pytest.mark.xfail(reason="...", strict=True)'),
+    "raises-broad": (
+        "medium",
+        "pytest.raises(Exception) passes on any error, including the bug you are testing for",
+        "raise and expect a specific exception class, or add match=",
+    ),
     "tmp-path": ("medium", "hard-coded /tmp path; tests collide when run in parallel", "use the tmp_path fixture"),
     "environ-write": ("medium", "os.environ is changed and leaks into other tests", "monkeypatch.setenv/delenv"),
     "unittest-assert": ("info", "unittest assert method in a pytest-style test", "plain assert gives better diffs"),
@@ -104,6 +111,12 @@ class _Visitor(ast.NodeVisitor):
         name = _call_name(dec)
         if name.endswith("mark.skip") and (not isinstance(dec, ast.Call) or not (dec.args or dec.keywords)):
             self.add("skip-no-reason", dec)
+        elif name.endswith("mark.xfail"):
+            has_reason = isinstance(dec, ast.Call) and (
+                any(k.arg == "reason" for k in dec.keywords) or len(dec.args) >= 2
+            )
+            if not has_reason:
+                self.add("xfail-no-reason", dec)
 
     def check_test(self, fn: ast.FunctionDef | ast.AsyncFunctionDef, in_unittest_class: bool) -> None:
         has_assert = False
@@ -133,6 +146,8 @@ class _Visitor(ast.NodeVisitor):
                     self.add("print", node, fn.name)
                 if (name.startswith("pytest.") and last in ASSERTING_CALLS) or last in ("raises", "warns"):
                     has_assert = True
+                if name in ("pytest.raises", "raises") and _is_broad_raises(node):
+                    self.add("raises-broad", node, fn.name)
                 if last.startswith(("assert", "check", "verify", "expect")):
                     has_assert = True  # mock.assert_called_once, self.assertEqual, helpers, snapshot libraries
                 if (
@@ -169,6 +184,18 @@ class _Visitor(ast.NodeVisitor):
                         self.add("return-value", node, fn.name)
         if not has_assert:
             self.add("no-assert", fn, fn.name)
+
+
+BROAD_EXCEPTIONS = {"Exception", "BaseException"}
+
+
+def _is_broad_raises(call: ast.Call) -> bool:
+    """pytest.raises(Exception) or raises((ValueError, Exception)) with no match= keyword."""
+    if not call.args or any(k.arg == "match" for k in call.keywords):
+        return False
+    first = call.args[0]
+    names = first.elts if isinstance(first, ast.Tuple) else [first]
+    return any(isinstance(n, ast.Name) and n.id in BROAD_EXCEPTIONS for n in names)
 
 
 def _direct_returns(fn: ast.AST) -> list[ast.Return]:
