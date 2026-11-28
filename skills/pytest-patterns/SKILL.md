@@ -1,6 +1,6 @@
 ---
 name: pytest-patterns
-description: Write and refactor pytest suites that are fast, isolated and readable - fixtures and scopes, conftest.py layout, factories, parametrize with ids, tmp_path, monkeypatch (setenv, setattr, chdir), capsys/caplog, pytest.raises with match, custom markers with --strict-markers, freezing time, mocking at the boundary, async tests and flaky-test triage. Includes an AST-based scanner that finds test smells without running the tests - time.sleep, print, tests with no assertion, broad except that swallows failures, always-true asserts, == None/True, skips without reasons, hard-coded /tmp paths, os.environ writes that leak between tests and tests that return values. Use when the user writes new tests, asks to review or clean up a test suite, has flaky or slow tests, migrates from unittest, or asks how to use a pytest fixture, parametrize or monkeypatch.
+description: Write and refactor pytest suites that are fast, isolated and readable - fixtures and scopes, conftest.py layout, factories, parametrize with ids, tmp_path, monkeypatch (setenv, setattr, chdir), capsys/caplog, pytest.raises with match, custom markers with --strict-markers, freezing time, mocking at the boundary, async tests and flaky-test triage. Includes an AST-based scanner that finds test smells without running the tests - time.sleep, print, tests with no assertion, broad except that swallows failures, always-true asserts, pytest.raises(Exception) without match, == None/True, skips and xfails without reasons, hard-coded /tmp paths, os.environ writes that leak between tests and tests that return values. Use when the user writes new tests, asks to review or clean up a test suite, has flaky or slow tests, migrates from unittest, or asks how to use a pytest fixture, parametrize or monkeypatch.
 license: MIT
 compatibility: Python 3.8+ standard library only. Scans source with ast; never imports or runs the tests.
 metadata:
@@ -44,9 +44,11 @@ Paths below are relative to this skill's folder (in Claude Code: `${CLAUDE_SKILL
 3. **Fix by risk.**
    1. `always-true`, `broad-except`, `no-assert`: tests that cannot fail. Fix first;
       they hide real bugs.
-   2. `environ-write`, `tmp-path`, `sleep`: isolation and flakiness. Replace with
+   2. `raises-broad`: the test passes on the wrong error. Expect the specific class or
+      add `match=`.
+   3. `environ-write`, `tmp-path`, `sleep`: isolation and flakiness. Replace with
       `monkeypatch`, `tmp_path`, and polling or fake clocks.
-   3. `return-value`, `skip-no-reason`, `eq-singleton`, `print`, `unittest-assert`: hygiene.
+   4. `return-value`, `skip-no-reason`, `xfail-no-reason`, `eq-singleton`, `print`, `unittest-assert`: hygiene.
 4. **Write new tests with the patterns** in [references/patterns.md](references/patterns.md):
    - Arrange-act-assert, one behaviour per test, names that state the behaviour
      (`test_refund_rejects_negative_amount`).

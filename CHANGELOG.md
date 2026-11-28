@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `pytest-patterns`: `find_test_smells.py` reports `raises-broad` (medium) for
+  `pytest.raises(Exception)` or `BaseException` without `match=`, and `xfail-no-reason`
+  (low) for `@pytest.mark.xfail` without a reason.
+
 ## [0.1.0] - 2026-11-27
 
 ### Added
